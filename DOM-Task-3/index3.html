@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #121212;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .container {
+            margin: auto;
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            width: 350px;
+            height: 500px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+        }
+
+        .circle-box {
+            background: linear-gradient(135deg,
+                    #1f4037,
+                    #99f2c8);
+        }
+
+        .square-box {
+            background: linear-gradient(135deg,
+                    #373b44,
+                    #4286f4);
+        }
+
+        .rectangle-box {
+            background: linear-gradient(135deg,
+                    #42275a,
+                    #734b6d);
+        }
+
+        .box h2 {
+            text-align: center;
+            color: white;
+            padding: 15px;
+            font-size: 22px;
+            letter-spacing: 1px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            /* background: white; */
+            position: absolute;
+        }
+
+        .square {
+            width: 50px;
+            height: 50px;
+            /* background: white; */
+            position: absolute;
+        }
+
+        .rectangle {
+            width: 80px;
+            height: 50px;
+            /* background: white; */
+            position: absolute;
+        }
+
+        .circle,
+        .square,
+        .rectangle {
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Click Inside Any Box</h1>
+
+    <div class="container">
+
+        <div class="box circle-box">
+            <h2>Circle Area</h2>
+        </div>
+
+        <div class="box square-box">
+            <h2>Square Area</h2>
+        </div>
+
+        <div class="box rectangle-box">
+            <h2>Rectangle Area</h2>
+        </div>
+
+    </div>
+
+    <script>
+        const circle = document.querySelector(".circle-box");
+        const sq = document.querySelector(".square-box");
+        const rec = document.querySelector(".rectangle-box");
+        function randomColor() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+        function createShape(box, shapeClass) {
+            box.addEventListener("click", (e) => {
+                const ele = document.createElement("div");
+
+                ele.classList.add(shapeClass);
+                ele.style.backgroundColor = randomColor();
+
+                ele.style.left = `${e.offsetX - 25}px`;
+                ele.style.top = `${e.offsetY - 25}px`;
+
+                box.appendChild(ele);
+            });
+        }
+
+        createShape(circle, "circle");
+        createShape(sq, "square");
+        createShape(rec, "rectangle");
+
+    </script>
+</body>
+
+</html>

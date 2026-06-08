@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            background-color: black;
+            padding: 50px;
+        }
+
+        .box {
+            height: 100px;
+            width: 100px;
+            background-color: aqua;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <input type="text" class="inp">
+        <button id="btn">Generate</button>
+    </div>
+    <script>
+        const btn = document.querySelector("#btn");
+        btn.addEventListener("click", () => {
+            const inp = document.querySelector(".inp").value;
+            // console.log(inp);
+            document.querySelectorAll(".box").forEach(box => box.remove());
+            for (let i = 1; i <= inp; i++) {
+                const box = document.createElement("div");
+                box.classList.add("box");
+                document.querySelector(".container").appendChild(box);
+            }
+        })
+    </script>
+</body>
+
+</html>
